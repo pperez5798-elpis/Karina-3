@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Letter for Karina</title>
+<meta name="claude:search" content="An animated love letter: a sealed envelope with a wax seal that the reader taps to open, after which a handwritten-style anniversary letter fades in line by line while rose petals drift down. Cream paper, burgundy and blush palette. Similar to a digital love letter or e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf3e6;--blush:#f4d9d6;--rose:#c9566b;--wine:#7a1f35;--ink:#4a2a30;--gold:#b98b4c}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:radial-gradient(ellipse at 50% 20%,#fff0ec 0%,#f3cfd0 55%,#e8b3b9 100%);font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);overflow-x:hidden;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.petal{position:absolute;top:-30px;width:14px;height:18px;background:linear-gradient(135deg,#e58a9b,#c9566b);border-radius:80% 0 80% 0;opacity:.75;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0)}100%{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
+</style>
+<div id="petals" aria-hidden="true"></div>
+<style>
+.vine{position:fixed;top:0;bottom:0;width:90px;z-index:6;pointer-events:none;background-repeat:repeat-y;background-size:90px auto;animation:vinedown 60s linear infinite;filter:drop-shadow(0 2px 3px rgba(80,20,35,.25))}
+.vine.l{left:0}
+.vine.r{right:0;transform:scaleX(-1)}
+@keyframes vinedown{from{background-position:0 0}to{background-position:0 450px}}
+@keyframes vinedown2{from{background-position:0 0}to{background-position:0 230px}}
+@media (max-width:600px){.vine{width:46px;background-size:46px auto;animation-name:vinedown2}#letter{padding:24px 48px 60px!important}.card{padding:38px 22px 34px!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bear" viewBox="0 0 100 120">
+      <circle cx="24" cy="22" r="13" fill="#b9825a"/><circle cx="24" cy="22" r="7" fill="#e9c9a3"/>
+      <circle cx="76" cy="22" r="13" fill="#b9825a"/><circle cx="76" cy="22" r="7" fill="#e9c9a3"/>
+      <ellipse cx="30" cy="102" rx="15" ry="11" fill="#b9825a"/><circle cx="30" cy="104" r="5" fill="#e9c9a3"/>
+      <ellipse cx="70" cy="102" rx="15" ry="11" fill="#b9825a"/><circle cx="70" cy="104" r="5" fill="#e9c9a3"/>
+      <ellipse cx="50" cy="78" rx="28" ry="30" fill="#b9825a"/>
+      <ellipse cx="50" cy="82" rx="17" ry="20" fill="#e9c9a3"/>
+      <ellipse cx="21" cy="72" rx="9" ry="15" fill="#a9734d" transform="rotate(25 21 72)"/>
+      <ellipse cx="79" cy="72" rx="9" ry="15" fill="#a9734d" transform="rotate(-25 79 72)"/>
+      <circle cx="50" cy="38" r="27" fill="#b9825a"/>
+      <circle cx="36" cy="45" r="4.5" fill="#e58a9b" opacity=".55"/><circle cx="64" cy="45" r="4.5" fill="#e58a9b" opacity=".55"/>
+      <ellipse cx="50" cy="48" rx="12" ry="9" fill="#e9c9a3"/>
+      <circle cx="40" cy="34" r="3" fill="#4a2a1c"/><circle cx="60" cy="34" r="3" fill="#4a2a1c"/>
+      <circle cx="41" cy="33" r="1" fill="#fff"/><circle cx="61" cy="33" r="1" fill="#fff"/>
+      <ellipse cx="50" cy="43" rx="4.5" ry="3" fill="#4a2a1c"/>
+      <path d="M50 46v3M50 49q-4 4-8 1M50 49q4 4 8 1" fill="none" stroke="#4a2a1c" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M50 66L35 57V75Z M50 66L65 57V75Z" fill="#c9566b"/><circle cx="50" cy="66" r="4.5" fill="#a63a53"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 40 36">
+      <path d="M20 34C6 24 2 16 2 10 2 5 6 2 10 2c4 0 8 2 10 6 2-4 6-6 10-6 4 0 8 3 8 8 0 6-4 14-18 24z" fill="#d9467a"/>
+      <path d="M9 9c1-2 3-3 5-3" fill="none" stroke="#f6a5bf" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="vine l" id="vineL" aria-hidden="true"></div>
+<div class="vine r" id="vineR" aria-hidden="true"></div>
+
+<style>
+.bearrow{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:22px}
+.bearrow .b{width:84px;height:100px;filter:drop-shadow(0 4px 4px rgba(90,40,30,.25))}
+.bearrow .b.flip{transform:scaleX(-1)}
+.bearrow .h{width:34px;height:31px;margin-bottom:46px;animation:beat 1.8s ease-in-out infinite}
+.bearrow.end{margin-top:26px;opacity:0;transition:opacity 1.5s}
+.bearrow.end.in{opacity:1}
+</style>
+<style>
+main{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
+.hint{font-family:'Great Vibes',cursive;font-size:1.7rem;color:var(--wine);margin-bottom:28px;text-align:center;transition:opacity .6s}
+.sub{font-style:italic;font-size:1.05rem;color:#8a5560;margin-top:26px;transition:opacity .6s;text-align:center}
+#scene{perspective:1100px;transition:opacity .9s ease,transform .9s ease}
+#env{position:relative;width:min(340px,68vw);aspect-ratio:3/2;cursor:pointer;background:none;border:0;display:block;padding:0;-webkit-tap-highlight-color:transparent}
+#env .back{position:absolute;inset:0;background:#e9c7c4;border-radius:6px;box-shadow:0 22px 40px rgba(122,31,53,.25)}
+#env .paper{position:absolute;left:7%;right:7%;top:6%;height:86%;background:var(--cream);border-radius:3px;transition:transform 1s .55s ease}
+#env .front{position:absolute;inset:0;border-radius:6px;background:
+ linear-gradient(to bottom right,transparent 49.5%,#f0d3d0 50%) left/50% 100% no-repeat,
+ linear-gradient(to bottom left,transparent 49.5%,#efcfcc 50%) right/50% 100% no-repeat;
+ clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);}
+#env .front{background:linear-gradient(160deg,#f3d6d3,#e8bfbd);clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%)}
+#env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,#e6b9b8,#f0cfcc);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease,z-index 0s .4s;z-index:3;filter:drop-shadow(0 3px 2px rgba(0,0,0,.12))}
+#seal{position:absolute;left:50%;top:58%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;z-index:4;background:radial-gradient(circle at 35% 30%,#d9677c,#8e2640 70%);box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 0 0 4px rgba(255,255,255,.08);display:grid;place-items:center;color:#f9dfe3;font-family:'Great Vibes',cursive;font-size:2rem;transition:opacity .3s,transform .3s;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.to{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-family:'Great Vibes',cursive;font-size:1.7rem;color:var(--wine);z-index:2}
+#env.open .flap{transform:rotateX(180deg);z-index:1}
+#env.open #seal{opacity:0;transform:scale(1.5);animation:none}
+#env.open .paper{transform:translateY(-52%)}
+#env.open .to{opacity:0}
+</style>
+<main>
+  <p class="hint" id="hint">For Karina</p>
+  <div id="scene">
+    <button id="env" aria-label="Open the letter">
+      <div class="back"></div>
+      <div class="paper"></div>
+      <div class="front"></div>
+      <div class="to">Karina</div>
+      <div class="flap"></div>
+      <div id="seal">P</div>
+    </button>
+    <div class="bearrow" aria-hidden="true">
+      <svg class="b" viewBox="0 0 100 120"><use href="#bear"/></svg>
+      <svg class="h" viewBox="0 0 40 36"><use href="#heart"/></svg>
+      <svg class="b flip" viewBox="0 0 100 120"><use href="#bear"/></svg>
+    </div>
+  </div>
+</main>
+
+<style>
+#letter{position:fixed;inset:0;z-index:5;display:none;overflow-y:auto;padding:28px 14px 60px;-webkit-overflow-scrolling:touch}
+#letter.show{display:block}
+.card{max-width:560px;margin:0 auto;background:var(--cream);border-radius:4px;padding:44px 34px 40px;position:relative;box-shadow:0 24px 60px rgba(122,31,53,.3);opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s;
+ background-image:linear-gradient(var(--cream),var(--cream));outline:1px solid rgba(185,139,76,.55);outline-offset:-12px}
+#letter.show .card{opacity:1;transform:none}
+.orn{text-align:center;color:var(--gold);letter-spacing:.5em;font-size:.9rem;margin-bottom:14px}
+.date{text-align:center;font-style:italic;color:#8a5560;margin-bottom:26px;font-size:1.05rem}
+.card h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:2.5rem;color:var(--wine);margin-bottom:18px}
+.card p{font-size:1.28rem;line-height:1.7;margin-bottom:1.05em;opacity:0;transform:translateY(10px);transition:opacity 1.2s,transform 1.2s}
+.card p.in{opacity:1;transform:none}
+.sign{font-family:'Great Vibes',cursive;font-size:2.4rem;color:var(--wine);margin-top:10px;opacity:0;transition:opacity 1.5s}
+.sign.in{opacity:1}
+.close{display:block;margin:34px auto 0;background:none;border:1px solid var(--rose);color:var(--wine);font:italic 1.05rem 'Cormorant Garamond',serif;padding:8px 22px;border-radius:30px;cursor:pointer}
+.close:hover{background:var(--blush)}
+</style>
+<section id="letter" aria-live="polite">
+  <article class="card">
+    <div class="orn">&#10084; &#10084; &#10084;</div>
+    <div class="date">Our Second Year Anniversary &middot; December 22, 2026</div>
+    <h1>Dear Karina,</h1>
+    <p>I wish I could write this letter with a pencil and paper on such an important day &#128546; but at least you won't get confused reading this one, because it won't have my chicken-scratch handwriting.</p>
+    <p>Although our story together began two years ago today, I always like to think back to the very first time I met you, more than six years ago during freshman year, even though we didn't exchange many words. I didn't know it yet, but that brief moment when we spoke and our eyes met was a small glimpse of the beautiful eyes I would be looking into for the rest of my life.</p>
+    <p>One of the most important choices in life is choosing who your partner will be. Some people spend a lifetime searching and yearning for the person who will bring out the best in them. For me, you were never a choice I had to make. You were always the answer I would choose over and over until the end of time.</p>
+    <p>I remember how fast everything felt this past semester. Everything went faster than I expected. But every time I got on the phone with you, everything seemed to slow down. One of my favorite conversations with you was after finals. After not talking to you for what seemed like forever, that conversation lifted a weight off my shoulders like nothing ever has. I get caught between the person I want to be and the person I am, and sometimes I forget to live. That changes when I talk to you. No one else can do what you do to me when you speak.</p>
+    <p>You encourage me to do my best, not just by telling me, but by leading by example. You're like the blueprint I follow. You do so well outside of class and somehow find time to do excellent in class too. I look up to you in more ways than you could imagine.</p>
+    <p>I'm so happy I get to see your growth and how you've changed over the last two years. I told you to always stay the same, but I knew it would be impossible, because you always find some way to improve in everything you do. I hope you're as proud of yourself as I am of you. I know you're hard on yourself because you always want to keep improving, but please do me a favor and look back at everything you've achieved and overcome. You've done things that less than one percent of all the people who have ever lived will ever achieve.</p>
+    <p>I hope you can see our future shaping up the way I do. Soon those weekends we spend in Annapolis won't be short-lived, and we'll be able to spend as much time together as we'd like.</p>
+    <p>I know that most high school sweethearts end up losing to the test of time and eventually drift apart. Even though that may be true, I know that you and I aren't like most high school sweethearts, especially since you aren't like anyone else in this entire universe. I pray to the Lord about you and am always eternally grateful for you. You give me companionship like no one else can, and your love really is what sustains my life.</p>
+    <p>I hope you know that I will always notice the hard work you do. I know you've sacrificed so much of yourself for the things you dedicate yourself to, and I'll always be cheering you on in everything you do. You'll always have my unconditional support. I hope you know that every time I'm in a rough situation, I think of you, and you help me get through anything. Our relationship is one of the most sacred things in my life.</p>
+    <p>Thank you for everything, my love. Thank you for making me laugh, for making me smile, for getting me through difficult times, and for supporting me. I appreciate all the good times between us, but I also treasure the bad times, because we wouldn't be able to tell the good from the bad without the bad. Thank you for everything, Karina.</p>
+    <p>I will always love you. I am happy to say that the most beautiful, sophisticated, gorgeous, smartest, sweetest girl is mine. I can't wait for the rest of our anniversaries to come, and I can't wait until I can put a ring on your finger.</p>
+    <p>Happy anniversary, my love.</p>
+    <p style="margin-bottom:0">Always yours,</p>
+    <div class="sign">Paul</div>
+    <div class="bearrow end" aria-hidden="true">
+      <svg class="b" viewBox="0 0 100 120"><use href="#bear"/></svg>
+      <svg class="h" viewBox="0 0 40 36"><use href="#heart"/></svg>
+      <svg class="b flip" viewBox="0 0 100 120"><use href="#bear"/></svg>
+    </div>
+    <button class="close" id="again">fold the letter</button>
+  </article>
+</section>
+
+<script>
+(function(){
+  var env=document.getElementById('env'),scene=document.getElementById('scene'),
+      letter=document.getElementById('letter'),hint=document.getElementById('hint'),
+      again=document.getElementById('again');
+  // rose vines
+  (function(){
+    function rose(x,y,r){
+      return '<g transform="translate('+x+' '+y+')">'+
+        '<circle r="'+r+'" fill="#c9566b"/>'+
+        '<circle r="'+(r*.72)+'" fill="#d9677c"/>'+
+        '<path d="M0 '+(-r*.6)+' C'+(r*.7)+' '+(-r*.6)+' '+(r*.7)+' '+(r*.3)+' 0 '+(r*.3)+' C'+(-r*.45)+' '+(r*.3)+' '+(-r*.45)+' '+(-r*.25)+' 0 '+(-r*.25)+'" fill="none" stroke="#8e2640" stroke-width="1.6" stroke-linecap="round"/>'+
+        '<circle r="'+r+'" fill="none" stroke="#a63a53" stroke-width="1.2"/></g>';
+    }
+    function leaf(x,y,a){
+      return '<g transform="translate('+x+' '+y+') rotate('+a+')"><ellipse rx="14" ry="5.5" fill="#5f7f55"/><path d="M-12 0H12" stroke="#486340" stroke-width="1"/></g>';
+    }
+    var s='<svg xmlns="http://www.w3.org/2000/svg" width="90" height="450" viewBox="0 0 90 450">'+
+      '<path d="M45 0 C25 56 65 112 45 168 S25 281 45 337 S65 394 45 450" fill="none" stroke="#486340" stroke-width="3.5" stroke-linecap="round"/>'+
+      leaf(32,60,-35)+leaf(60,120,35)+leaf(30,215,-30)+leaf(62,300,30)+leaf(30,380,-35)+leaf(60,25,30)+
+      rose(32,88,13)+rose(60,168,11)+rose(30,255,14)+rose(60,345,12)+rose(32,425,11)+
+      '<circle cx="54" cy="206" r="4" fill="#e58a9b"/><circle cx="34" cy="315" r="3.5" fill="#e58a9b"/><circle cx="56" cy="400" r="3.5" fill="#e58a9b"/>'+
+      '</svg>';
+    var url='url("data:image/svg+xml,'+encodeURIComponent(s)+'")';
+    document.getElementById('vineL').style.backgroundImage=url;
+    document.getElementById('vineR').style.backgroundImage=url;
+  })();
+  // petals
+  var box=document.getElementById('petals');
+  for(var i=0;i<22;i++){
+    var p=document.createElement('i');p.className='petal';
+    p.style.left=Math.random()*100+'%';
+    p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+    p.style.animationDuration=(9+Math.random()*9)+'s';
+    p.style.animationDelay=(-Math.random()*16)+'s';
+    p.style.transform='scale('+(.6+Math.random()*.9)+')';
+    box.appendChild(p);
+  }
+  var timers=[];
+  function later(f,t){timers.push(setTimeout(f,t))}
+  function openIt(){
+    if(env.classList.contains('open'))return;
+    env.classList.add('open');
+    hint.style.opacity=0;
+    later(function(){scene.style.opacity=0;scene.style.transform='translateY(40px)'},1700);
+    later(function(){
+      letter.classList.add('show');letter.scrollTop=0;
+      var items=letter.querySelectorAll('.card p,.sign,.bearrow.end');
+      var t=900;
+      items.forEach(function(el){
+        (function(e,at){later(function(){e.classList.add('in')},at)})(el,t);
+        t+=Math.min(6000,1200+el.textContent.length*14);
+      });
+    },2300);
+  }
+  function closeIt(){
+    timers.forEach(clearTimeout);timers=[];
+    letter.classList.remove('show');
+    letter.querySelectorAll('.in').forEach(function(e){e.classList.remove('in')});
+    later(function(){
+      letter.style.display='none';
+      scene.style.opacity=1;scene.style.transform='none';
+      env.classList.remove('open');hint.style.opacity=1;
+      letter.style.display='';
+    },700);
+  }
+  env.addEventListener('click',openIt);
+  again.addEventListener('click',closeIt);
+})();
+</script>
+</body>
+</html>
